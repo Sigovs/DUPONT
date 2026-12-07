@@ -572,8 +572,13 @@
 @media (max-width: 759.98px) { .quote__f--2 { grid-template-columns: minmax(0, 1fr); } .tags li { font-size: 14px; padding: 4px 10px; } .ask__in { padding-block: 32px; } .duo__b .button { flex: 1 1 100%; } }
 
 /* ---- about us (text from West Coast Exotic Cars' about page) */
-.page-hero--au .page-hero__in img { object-position: 50% 72%; }
-.page-hero--au .page-hero__in::after { background: linear-gradient(180deg, rgb(0 0 0 / .62) 0%, rgb(0 0 0 / .36) 46%, rgb(0 0 0 / .08) 100%); }
+/* hero: Eric stands clear in the middle; the type sits bottom left, on the showroom floor */
+.page-hero--au .page-hero__in { aspect-ratio: 1392 / 800; align-items: end; justify-items: start; }
+.page-hero--au .page-hero__in img { object-position: 50% 62%; }
+.page-hero--au .page-hero__in::after { background: linear-gradient(20deg, rgb(0 0 0 / .72) 0%, rgb(0 0 0 / .38) 34%, rgb(0 0 0 / 0) 58%); }
+.page-hero--au .page-hero__in .page-hero__t { align-items: flex-start; max-width: 720px; padding: 48px; text-align: left; }
+.page-hero--au .page-hero__h { font-size: clamp(32px, 3vw, 48px); line-height: 1.12; }
+.page-hero--au .page-hero__b { justify-content: flex-start; }
 .page-hero__b { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 28px; }
 .intro__p + .intro__p { margin-top: 20px; }
 .intro__p a { color: var(--on-strong); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; padding-block: 8px; margin-block: -8px; transition: text-decoration-color 300ms ease; }

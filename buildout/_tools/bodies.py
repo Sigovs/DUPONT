@@ -970,7 +970,7 @@ def about_us(m, ARR, IG, CTL):
     crew = ''.join(card(k, True) for k in (8, 9, 11, 12, 13, 14, 15, 16, 17, 18, 7))
     revs = ''.join('<figure class="reviews__s" data-o="%d" style="--o:%d"%s><figcaption class="reviews__w">%s<br>Google review</figcaption><blockquote class="reviews__q">“%s”</blockquote></figure>' % (i, i, ' data-far' if i > 1 else '', n, q.replace('"', '&quot;'))
                    for i, (n, q) in enumerate(WC_REVIEWS))
-    hero = '<picture><source media="(max-width: 759px)" srcset="%shero-phone-780.webp"><img src="%shero-1920.webp" srcset="%shero-1200.webp 1200w, %shero-1920.webp 1920w, %shero-2560.webp 2560w" sizes="100vw" width="1920" height="1283" alt="Eric Curran in the showroom among red Ferrari 488 Pista, F12tdf and 458 Speciale" fetchpriority="high" decoding="async"></picture>' % ((I,) * 5)
+    hero = '<picture><source media="(max-width: 759px)" srcset="%smain-phone-780.webp"><img src="%smain-1920.webp" srcset="%smain-1200.webp 1200w, %smain-1920.webp 1920w" sizes="100vw" width="1920" height="1893" alt="Eric Curran in the showroom among red Ferrari 488 Pista, F12tdf and 458 Speciale" fetchpriority="high" decoding="async"></picture>' % ((I,) * 4)
     return '''  <main id="main" class="page">
   <section class="page-hero page-hero--c page-hero--au" id="top" aria-labelledby="au-h">
     <div class="page-hero__in" data-in>
