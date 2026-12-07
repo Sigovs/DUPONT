@@ -961,9 +961,9 @@ def about_us(m, ARR, IG, CTL):
             c = '<ul class="team__c">%s%s</ul>' % ('<li><a class="t-num" href="%s" data-external-ok>%s</a></li>' % (tel_href(t), tt) if t else '',
                                                   '<li><a href="mailto:%s" data-external-ok>%s</a></li>' % (e.lower(), e.lower().replace('@', '<wbr>@')) if e else '')
         return ('<li class="team__m rise" style="--d:%d" data-in>\n'
-                '          <figure class="team__ph"><img src="%steam/%02d-sq-360.webp" width="360" height="360" alt="%s" loading="lazy" decoding="async"></figure>\n'
+                '          <figure class="team__ph"><img src="%steam/%02d-sq-360.webp" srcset="%steam/%02d-sq-360.webp 360w, %steam/%02d-sq-600.webp 600w" sizes="(max-width: 759px) 46vw, (max-width: 1279px) 23vw, 300px" width="600" height="600" alt="%s" loading="lazy" decoding="async"></figure>\n'
                 '          <div class="team__b"><h3 class="team__n">%s</h3>%s%s</div>\n'
-                '        </li>') % (pos[k] % 3, I, k, n, n, '<p class="team__r">%s</p>' % r if r else '', c)
+                '        </li>') % (pos[k] % 6, I, k, I, k, I, k, n, n, '<p class="team__r">%s</p>' % r if r else '', c)
     order = (2, 3, 4, 5, 6, 10, 8, 9, 11, 12, 13, 14, 15, 16, 17, 18, 7)
     pos = {k: i for i, k in enumerate(order)}
     lines = ''.join(card(k) for k in (2, 3, 4, 5, 6, 10))

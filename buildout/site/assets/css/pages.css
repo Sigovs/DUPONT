@@ -600,21 +600,21 @@
 .aus__p { margin: 20px 0 0; max-width: 34em; font: 400 18px/28px var(--f-text); color: var(--on-v); }
 .aus__ph { margin: 0; aspect-ratio: 3 / 2; border-radius: var(--r); overflow: hidden; background: var(--s3); }
 .aus__ph img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%; }
-/* team: a roster, small portrait beside name, role and direct lines */
+/* team: a portrait grid, name, role and direct lines under each photo */
 .team { padding: 0 0 calc(var(--sec) * 1.5); }
-.team__h { margin-bottom: 32px; }
-.team__g { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 48px; border-top: 1px solid var(--outline-v); }
-.team__m { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 20px; align-items: center; padding: 20px 0; border-bottom: 1px solid var(--outline-v); }
-.team__ph { margin: 0; width: 72px; aspect-ratio: 1; border-radius: 8px; overflow: hidden; background: var(--s3); }
+.team__h { margin-bottom: 40px; }
+.team__g { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 48px 24px; }
+.team__m { display: flex; flex-direction: column; min-width: 0; }
+.team__ph { margin: 0 0 16px; aspect-ratio: 1; border-radius: var(--r); overflow: hidden; background: var(--s3); }
 .team__ph img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .team__n { margin: 0; font: 600 16px/22px var(--f-text); letter-spacing: 0; color: var(--on-strong); }
 .team__r { margin: 2px 0 0; font: 400 14px/20px var(--f-text); color: var(--on-v); }
-.team__c { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 16px; }
+.team__c { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
 .team__c a { display: inline-block; font: 400 14px/20px var(--f-text); color: var(--on-v); text-decoration: none; overflow-wrap: anywhere; transition: color 300ms ease; }
 .team__c a span { opacity: .7; }
 .team__c a:hover { color: var(--on-strong); text-decoration: underline; text-underline-offset: 3px; }
 .page-about-us .reviews { padding-top: var(--sec); }
-@media (max-width: 1279.98px) { .team__g { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 1279.98px) { .team__g { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (max-width: 899.98px) { .fdr__g { grid-template-columns: minmax(0, 1fr); } .fdr__ph { max-width: 240px; } .aus__g { gap: 28px; } }
 @media (max-width: 759.98px) {
   .fdr { padding-bottom: var(--sec); }
@@ -624,14 +624,11 @@
   .aus__p { font-size: 16px; line-height: 24px; }
   .team { padding-bottom: var(--sec); }
   .team__h { margin-bottom: 24px; }
-  .team__g { grid-template-columns: minmax(0, 1fr); }
-  .team__m { grid-template-columns: 64px minmax(0, 1fr); gap: 16px; padding: 16px 0; }
-  .team__ph { width: 64px; }
-  .team__c { flex-direction: column; }
+  .team__g { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 16px; }
+  .team__ph { margin-bottom: 12px; }
+  .team__c { gap: 0; margin-top: 4px; }
   .team__c a { display: flex; align-items: center; min-height: 44px; }
   .team__c a span { margin-left: .3em; }
-  .team__m { align-items: start; }
-  .team__c { margin-top: 4px; }
   .page-hero__b { gap: 8px; margin-top: 20px; }
   .page-hero__b .button { flex: 1 1 0; min-width: 0; padding-inline: 12px; }
   /* hero: photo on top, type underneath on the dark card */
