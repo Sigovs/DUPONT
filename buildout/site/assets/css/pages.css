@@ -600,14 +600,14 @@
 .aus__p { margin: 20px 0 0; max-width: 34em; font: 400 18px/28px var(--f-text); color: var(--on-v); }
 .aus__ph { margin: 0; aspect-ratio: 3 / 2; border-radius: var(--r); overflow: hidden; background: var(--s3); }
 .aus__ph img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%; }
-/* team: a rail of whole portraits, starting on the inner column of Eric's block and running out to the right edge */
+/* team: four columns of whole portraits in Eric's inner column, each column set at its own height;
+   on scroll the columns ride up into place at different speeds (pages.js [data-drift]), then the page carries on */
 .team { padding: 0 0 calc(var(--sec) * 1.5); }
 .team > .wrap { max-width: 1200px; }
-.team__bar { margin-bottom: 40px; }
-.team__h { margin: 0; }
-.team__g.rail { --pad: max(var(--gut), calc((100% - 1200px) / 2)); }
-.team__g.rail > li { flex-basis: clamp(240px, 19vw, 340px); }
-.team__m { display: flex; flex-direction: column; min-width: 0; }
+.team__h { margin-bottom: 40px; }
+.team__g { --o1: 0px; --o2: 96px; --o3: 40px; --o4: 144px; list-style: none; margin: 0; padding: 0 0 var(--o4); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 48px 24px; }
+.team__m { display: flex; flex-direction: column; min-width: 0; transform: translate3d(0, calc(var(--o, 0px) + var(--y, 0px)), 0); }
+.team__m:nth-child(4n+1) { --o: var(--o1); } .team__m:nth-child(4n+2) { --o: var(--o2); } .team__m:nth-child(4n+3) { --o: var(--o3); } .team__m:nth-child(4n+4) { --o: var(--o4); }
 .team__ph { margin: 0 0 16px; aspect-ratio: 4 / 5; border-radius: var(--r); overflow: hidden; background: var(--s3); }
 .team__ph img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .team__n { margin: 0; font: 600 16px/22px var(--f-text); letter-spacing: 0; color: var(--on-strong); }
@@ -625,8 +625,9 @@
   .aus { padding-bottom: var(--sec); }
   .aus__p { font-size: 16px; line-height: 24px; }
   .team { padding-bottom: var(--sec); }
-  .team__bar { margin-bottom: 24px; }
-  .team__g.rail > li { flex-basis: 64vw; }
+  .team__h { margin-bottom: 24px; }
+  .team__g { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 16px; padding-bottom: 56px; }
+  .team__m:nth-child(odd) { --o: 0px; } .team__m:nth-child(even) { --o: 56px; }
   .team__ph { margin-bottom: 12px; }
   .team__c { gap: 0; margin-top: 4px; }
   .team__c a { display: flex; align-items: center; min-height: 44px; }

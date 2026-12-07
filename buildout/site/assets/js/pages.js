@@ -45,6 +45,30 @@
     }, function () { $('.rail__ctl', box).hidden = true; $('.lead', box).textContent = 'The inventory didn’t load. Please try again in a moment.'; });
   });
 
+  /* ---- drift: each column of a grid rides up into its place at its own speed as it comes in from below,
+     settles once it is a little past the middle of the screen, then simply scrolls with the page */
+  $$('[data-drift]').forEach(function (g) {
+    var li = [].slice.call(g.children), col = [], S4 = [.12, .3, .2, .38], S2 = [.14, .32], live = false, t;
+    g.style.position = 'relative';
+    function measure() {
+      var xs = [];
+      li.forEach(function (e) { if (xs.indexOf(e.offsetLeft) < 0) xs.push(e.offsetLeft); });
+      xs.sort(function (a, b) { return a - b; });
+      col = li.map(function (e) { return xs.indexOf(e.offsetLeft); });
+      live = !rm.matches; if (!live) li.forEach(function (e) { e.style.removeProperty('--y'); }); move();
+    }
+    function move() {
+      if (!live) return;
+      var top = g.getBoundingClientRect().top, vh = innerHeight, S = col.length && Math.max.apply(null, col) > 1 ? S4 : S2;
+      li.forEach(function (e, i) {
+        var d = top + e.offsetTop - vh * .55;
+        e.style.setProperty('--y', (d > 0 ? Math.min(d, vh) * S[col[i] % S.length] : 0).toFixed(1) + 'px');
+      });
+    }
+    addEventListener('scroll', function () { cancelAnimationFrame(t); t = requestAnimationFrame(move); }, { passive: true });
+    addEventListener('resize', measure); rm.addEventListener('change', measure); measure();
+  });
+
   /* ---- cards: Read More opens the text on tap; a mouse opens it on hover (CSS) */
   $$('[data-more]').forEach(function (c) {
     var b = $('.cover__more', c);
