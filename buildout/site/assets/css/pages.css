@@ -602,8 +602,9 @@
 .aus__ph img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%; }
 /* team: a grid of the whole portraits (never cropped), name, role and direct lines under each photo */
 .team { padding: 0 0 calc(var(--sec) * 1.5); }
+.team > .wrap { max-width: 1200px; } /* same inner column as Eric's block above */
 .team__h { margin-bottom: 40px; }
-.team__g { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 48px 24px; }
+.team__g { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 40px 20px; }
 .team__m { display: flex; flex-direction: column; min-width: 0; }
 .team__ph { margin: 0 0 16px; aspect-ratio: 4 / 5; border-radius: var(--r); overflow: hidden; background: var(--s3); }
 .team__ph img { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -615,6 +616,7 @@
 .team__c a:hover { color: var(--on-strong); text-decoration: underline; text-underline-offset: 3px; }
 .page-about-us .reviews { padding-top: var(--sec); }
 @media (max-width: 1279.98px) { .team__g { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 899.98px) { .team__g { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 899.98px) { .fdr__g { grid-template-columns: minmax(0, 1fr); } .fdr__ph { max-width: 240px; } .aus__g { gap: 28px; } }
 @media (max-width: 759.98px) {
   .fdr { padding-bottom: var(--sec); }
