@@ -48,7 +48,7 @@
   /* ---- drift: each column of a grid rides up into its place at its own speed as it comes in from below,
      settles once it is a little past the middle of the screen, then simply scrolls with the page */
   $$('[data-drift]').forEach(function (g) {
-    var li = [].slice.call(g.children), col = [], S4 = [.12, .3, .2, .38], S2 = [.14, .32], live = false, t;
+    var li = [].slice.call(g.children), col = [], S4 = [.3, .7, .5, .9], S2 = [.3, .6], live = false, t;
     g.style.position = 'relative';
     function measure() {
       var xs = [];
@@ -61,7 +61,7 @@
       if (!live) return;
       var top = g.getBoundingClientRect().top, vh = innerHeight, S = col.length && Math.max.apply(null, col) > 1 ? S4 : S2;
       li.forEach(function (e, i) {
-        var d = top + e.offsetTop - vh * .55;
+        var d = top + e.offsetTop - vh * .45;
         e.style.setProperty('--y', (d > 0 ? Math.min(d, vh) * S[col[i] % S.length] : 0).toFixed(1) + 'px');
       });
     }
