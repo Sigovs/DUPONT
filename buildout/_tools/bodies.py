@@ -952,16 +952,20 @@ def tel_href(t):
 
 def about_us(m, ARR, IG, CTL):
     I = 'assets/img/about-us/'
-    ph = '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M13.3 10.6l-2.4-1a.8.8 0 00-.9.2l-1 1.3a8 8 0 01-3.1-3.1l1.3-1a.8.8 0 00.2-.9l-1-2.4a.8.8 0 00-.9-.5l-2.2.5a.8.8 0 00-.6.8A10.6 10.6 0 0013.2 15a.8.8 0 00.8-.6l.5-2.2a.8.8 0 00-.5-.9z" fill="currentColor"/></svg>'
-    ml = '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 3.5h12v9H2zM2.6 4l5.4 4.4L13.4 4" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>'
-    def card(k, n, r, t, e):
-        c = '<ul class="team__c">%s%s</ul>' % ('<li><a class="t-num" href="%s" data-external-ok>%s%s</a></li>' % (tel_href(t), ph, t) if t else '',
-                                                 '<li><a href="mailto:%s" data-external-ok>%s%s</a></li>' % (e.lower(), ml, e.lower().replace('@', '<wbr>@'))  if e else '') if (t or e) else ''
-        return '''<li class="team__m">
-          <figure class="team__ph photo-open" style="--d:%d"><img src="%steam/%02d-480.webp" srcset="%steam/%02d-480.webp 480w, %steam/%02d-800.webp 800w" sizes="(max-width: 759px) 50vw, (max-width: 1599px) 25vw, 300px" width="800" height="1000" alt="%s" loading="lazy" decoding="async"></figure>
-          <h3 class="team__n">%s</h3>%s%s
-        </li>''' % (k % 4, I, k + 1, I, k + 1, I, k + 1, n, n, '<p class="team__r">%s</p>' % r if r else '', c)
-    team = ''.join(card(k, *x) for k, x in enumerate(TEAM))
+
+    def card(k, small=False):
+        n, r, t, e = TEAM[k - 1]
+        c = ''
+        if t or e:
+            tt = t.replace(' ext.', ' <span>ext.') + '</span>' if 'ext.' in t else t
+            c = '<ul class="team__c">%s%s</ul>' % ('<li><a class="t-num" href="%s" data-external-ok>%s</a></li>' % (tel_href(t), tt) if t else '',
+                                                  '<li><a href="mailto:%s" data-external-ok>%s</a></li>' % (e.lower(), e.lower().replace('@', '<wbr>@')) if e else '')
+        return ('<li class="team__m">\n'
+                '          <figure class="team__ph photo-open" style="--d:%d"><img src="%steam/%02d-sq-360.webp" srcset="%steam/%02d-sq-360.webp 360w, %steam/%02d-sq-600.webp 600w" sizes="(max-width: 759px) %s, (max-width: 1199px) 25vw, 16vw" width="600" height="600" alt="%s" loading="lazy" decoding="async"></figure>\n'
+                '          <div class="team__b"><h3 class="team__n">%s</h3>%s%s</div>\n'
+                '        </li>') % (k % 6, I, k, I, k, I, k, '33vw' if small else '88px', n, n, '<p class="team__r">%s</p>' % r if r else '', c)
+    lines = ''.join(card(k) for k in (2, 3, 4, 5, 6, 10))
+    crew = ''.join(card(k, True) for k in (8, 9, 11, 12, 13, 14, 15, 16, 17, 18, 7))
     revs = ''.join('<figure class="reviews__s" data-o="%d" style="--o:%d"%s><figcaption class="reviews__w">%s<br>Google review</figcaption><blockquote class="reviews__q">“%s”</blockquote></figure>' % (i, i, ' data-far' if i > 1 else '', n, q.replace('"', '&quot;'))
                    for i, (n, q) in enumerate(WC_REVIEWS))
     hero = '<picture><source media="(max-width: 759px)" srcset="%shero-phone-780.webp"><img src="%shero-1920.webp" srcset="%shero-1200.webp 1200w, %shero-1920.webp 1920w, %shero-2560.webp 2560w" sizes="100vw" width="1920" height="1283" alt="Eric Curran in the showroom among red Ferrari 488 Pista, F12tdf and 458 Speciale" fetchpriority="high" decoding="async"></picture>' % ((I,) * 5)
@@ -988,20 +992,31 @@ def about_us(m, ARR, IG, CTL):
     </div>
   </section>
 
-  <section class="duo duo--au" aria-labelledby="au-n" data-in>
-    <div class="wrap duo__g">
-      <div class="duo__t"><h2 class="heading" id="au-n">%s %s</h2>
-        <p class="duo__p">duPont REGISTRY Select is located in southern California but serves customers throughout the country and the world. A large majority of buyers are from out of state – so the shipping and hand delivery of your exotic car is handled personally to your doorstep.</p>
-        <figure class="aq"><blockquote class="aq__q">“We work hard every day to build a reputation as the most trusted exotic car dealer. I personally inspect and handle each and every car sale. We are very fortunate to have the clientele that we do necessary to build duPont REGISTRY Select.”</blockquote><figcaption class="aq__w">Eric Curran<span>CEO / Founder</span></figcaption></figure>
-      </div>
-      <figure class="duo__ph duo__ph--w photo-open"><img src="%steam-1310.webp" srcset="%steam-800.webp 800w, %steam-1310.webp 1310w, %steam-1920.webp 1920w" sizes="(max-width: 899px) 100vw, 50vw" width="1310" height="873" alt="The duPont REGISTRY Select team on the showroom floor" loading="lazy" decoding="async"></figure>
+  <section class="fdr" aria-label="Eric Curran, CEO / Founder" data-in>
+    <div class="wrap fdr__g">
+      <figure class="fdr__ph photo-open"><img src="%steam/01-480.webp" srcset="%steam/01-480.webp 480w, %steam/01-800.webp 800w" sizes="(max-width: 899px) 100vw, 40vw" width="800" height="1000" alt="Eric Curran" loading="lazy" decoding="async"></figure>
+      <figure class="fdr__t">
+        <blockquote class="fdr__q">“We work hard every day to build a reputation as the most trusted exotic car dealer. I personally inspect and handle each and every car sale. We are very fortunate to have the clientele that we do necessary to build duPont REGISTRY Select.”</blockquote>
+        <figcaption class="fdr__w">Eric Curran<span>CEO / Founder</span></figcaption>
+      </figure>
     </div>
+  </section>
+
+  <section class="aus" aria-labelledby="au-n" data-in>
+    <div class="wrap intro__g">
+      <h2 class="heading" id="au-n">%s %s</h2>
+      <p class="intro__p">duPont REGISTRY Select is located in southern California but serves customers throughout the country and the world. A large majority of buyers are from out of state – so the shipping and hand delivery of your exotic car is handled personally to your doorstep.</p>
+    </div>
+    <div class="wrap"><figure class="aus__ph photo-open"><img src="%steam-1310.webp" srcset="%steam-800.webp 800w, %steam-1310.webp 1310w, %steam-1920.webp 1920w" sizes="100vw" width="1920" height="1280" alt="The duPont REGISTRY Select team on the showroom floor" loading="lazy" decoding="async"></figure></div>
   </section>
 
   <section class="team" id="team" aria-labelledby="au-t" data-in>
     <div class="wrap">
       <h2 class="heading team__h" id="au-t">%s</h2>
-      <ul class="team__g">
+      <ul class="team__g team__g--a">
+        %s
+      </ul>
+      <ul class="team__g team__g--b">
         %s
       </ul>
     </div>
@@ -1015,5 +1030,5 @@ def about_us(m, ARR, IG, CTL):
   </section>
 
 %s
-''' % (hero, m('Built on Twenty Five Years'), m('of Auto Racing Passion', 1), m('We Buy, Sell and Consign'), m('Exotic Cars Nation Wide', 1), I, I, I, I, m('Our Team'), team,
+''' % (hero, m('Built on Twenty Five Years'), m('of Auto Racing Passion', 1), I, I, I, m('We Buy, Sell and Consign'), m('Exotic Cars Nation Wide', 1), I, I, I, I, m('Our Team'), lines, crew,
        m('From owners'), m('In Their Words', 1) + ' ' + m('Buyers and Sellers', 2), revs, CTL, IG)

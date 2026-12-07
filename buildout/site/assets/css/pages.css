@@ -576,34 +576,54 @@
 .page-hero--au .page-hero__in::after { background: linear-gradient(180deg, rgb(0 0 0 / .62) 0%, rgb(0 0 0 / .36) 46%, rgb(0 0 0 / .08) 100%); }
 .page-hero__b { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 28px; }
 .intro__p + .intro__p { margin-top: 20px; }
-.intro__p a { color: var(--on-strong); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; transition: text-decoration-color 300ms ease; }
+.intro__p a { color: var(--on-strong); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; padding-block: 8px; margin-block: -8px; transition: text-decoration-color 300ms ease; }
 .intro__p a:hover { text-decoration-color: transparent; }
-.duo--au .duo__ph--w { aspect-ratio: 1310 / 873; }
-.aq { margin: 32px 0 0; padding: 4px 0 4px 24px; border-left: 2px solid var(--acc-ink); }
-.aq__q { margin: 0; font: 400 20px/30px var(--f-text); color: var(--on-strong); text-wrap: pretty; }
-.aq__w { margin-top: 16px; font: 600 16px/22px var(--f-text); color: var(--on-strong); }
-.aq__w span { display: block; font-weight: 400; color: var(--on-v); }
-.team { padding: 0 0 var(--sec); }
+.intro__p a:focus-visible, .team__c a:focus-visible { outline: 2px solid var(--acc-ink); outline-offset: 2px; border-radius: 2px; }
+/* founder: the one large portrait on the page */
+.fdr { padding: var(--sec) 0 calc(var(--sec) * 1.5); }
+.fdr__g { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 112px); align-items: center; }
+.fdr__ph { margin: 0; aspect-ratio: 4 / 5; border-radius: var(--r); overflow: hidden; background: var(--s3); }
+.fdr__ph img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.fdr__t { margin: 0; max-width: 760px; }
+.fdr__q { margin: 0; font: 500 clamp(26px, 2.4vw, 40px)/1.3 var(--f-display); letter-spacing: -.01em; color: var(--on-strong); text-wrap: pretty; }
+.fdr__w { margin-top: 32px; font: 600 16px/22px var(--f-text); color: var(--on-strong); }
+.fdr__w span { display: block; margin-top: 2px; font-weight: 400; color: var(--on-v); }
+/* we buy, sell and consign + the group photo */
+.aus { padding-bottom: calc(var(--sec) * 1.5); }
+@media (min-width: 1024px) { .aus .intro__g { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; } }
+.aus__ph { margin: 56px 0 0; aspect-ratio: 1872 / 820; border-radius: var(--r); overflow: hidden; background: var(--s3); }
+.aus__ph img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 64%; }
+/* team: six with direct lines, then the crew */
+.team { padding: 0 0 calc(var(--sec) * 1.5); }
 .team__h { margin-bottom: 40px; }
-.team__g { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 48px 24px; }
-.team__ph { margin: 0 0 20px; aspect-ratio: 4 / 5; border-radius: var(--r); overflow: hidden; background: var(--s3); }
+.team__g { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 40px var(--gut); }
+.team__g--b { margin-top: 56px; padding-top: 56px; border-top: 1px solid var(--outline-v); }
+.team__ph { margin: 0 0 16px; aspect-ratio: 1; border-radius: var(--r); overflow: hidden; background: var(--s3); }
 .team__ph img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.team__n { margin: 0; font: 600 24px/32px var(--f-display); letter-spacing: 0; color: var(--on-strong); }
-.team__r { margin: 4px 0 0; font: 400 16px/24px var(--f-text); color: var(--on-v); }
-.team__c { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 2px; }
-.team__c a { display: inline-flex; align-items: center; gap: 10px; min-height: 32px; font: 400 15px/22px var(--f-text); color: var(--on-v); overflow-wrap: anywhere; transition: color 300ms ease; }
-.team__c a > span { min-width: 0; }
-.team__c a:hover { color: var(--on-strong); }
-.team__c svg { flex: none; width: 16px; height: 16px; color: var(--acc-ink); }
-@media (min-width: 1600px) { .team__g { grid-template-columns: repeat(6, minmax(0, 1fr)); } .team__n { font-size: 20px; line-height: 28px; } }
-@media (max-width: 1023.98px) { .team__g { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.team__n { margin: 0; font: 600 16px/22px var(--f-text); letter-spacing: 0; color: var(--on-strong); }
+.team__r { margin: 2px 0 0; font: 400 14px/20px var(--f-text); color: var(--on-v); }
+.team__c { list-style: none; margin: 12px 0 0; padding: 0; display: grid; }
+.team__c a { display: inline-block; padding-block: 4px; font: 400 14px/20px var(--f-text); color: var(--on-v); text-decoration: none; overflow-wrap: anywhere; transition: color 300ms ease; }
+.team__c a span { opacity: .7; }
+.team__c a:hover { color: var(--on-strong); text-decoration: underline; text-underline-offset: 3px; }
+.page-about-us .reviews { padding-top: var(--sec); }
+@media (max-width: 1199.98px) { .team__g { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 899.98px) { .fdr__g { grid-template-columns: minmax(0, 1fr); } .fdr__ph { max-width: 520px; } }
 @media (max-width: 759.98px) {
-  .team__g { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 16px; }
+  .fdr { padding-bottom: var(--sec); }
+  .fdr__q { font-size: 22px; line-height: 30px; }
+  .fdr__w { margin-top: 20px; }
+  .aus { padding-bottom: var(--sec); }
+  .aus__ph { margin-top: 28px; aspect-ratio: 4 / 3; }
+  .team { padding-bottom: var(--sec); }
   .team__h { margin-bottom: 24px; }
-  .team__ph { margin-bottom: 14px; }
-  .team__n { font-size: 18px; line-height: 24px; }
-  .team__r { font-size: 14px; line-height: 20px; }
-  .team__c a { font-size: 14px; line-height: 20px; min-height: 44px; }
-  .aq__q { font-size: 17px; line-height: 26px; }
+  .team__g--a { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .team__g--a .team__m { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 16px; align-items: start; }
+  .team__g--a .team__ph { margin: 0; }
+  .team__g--b { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 12px; margin-top: 32px; padding-top: 32px; }
+  .team__g--b .team__ph { margin-bottom: 10px; }
+  .team__n { font-size: 15px; line-height: 20px; }
+  .team__c { margin-top: 4px; }
+  .team__c a { display: flex; align-items: center; min-height: 44px; padding: 0; }
   .page-hero__b .button { flex: 1 1 100%; }
 }
