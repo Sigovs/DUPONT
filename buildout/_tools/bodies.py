@@ -996,7 +996,7 @@ def about_us(m, ARR, IG, CTL):
 
   <section class="fdr" aria-label="Eric Curran, CEO / Founder" data-in>
     <div class="wrap fdr__g">
-      <figure class="fdr__ph photo-open"><img src="%steam/01-480.webp" srcset="%steam/01-480.webp 480w, %steam/01-800.webp 800w" sizes="(max-width: 899px) 240px, 360px" width="800" height="1000" alt="Eric Curran" loading="lazy" decoding="async"></figure>
+      <figure class="fdr__ph photo-open" data-drift-f=".6"><img src="%steam/01-480.webp" srcset="%steam/01-480.webp 480w, %steam/01-800.webp 800w" sizes="(max-width: 899px) 240px, 360px" width="800" height="1000" alt="Eric Curran" loading="lazy" decoding="async"></figure>
       <figure class="fdr__t">
         <blockquote class="fdr__q rise" style="--d:1">“We work hard every day to build a reputation as the most trusted exotic car dealer. I personally inspect and handle each and every car sale. We are very fortunate to have the clientele that we do necessary to build duPont REGISTRY Select.”</blockquote>
         <figcaption class="fdr__w rise" style="--d:3">Eric Curran<span>CEO / Founder</span></figcaption>

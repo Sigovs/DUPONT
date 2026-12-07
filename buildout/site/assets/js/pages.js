@@ -69,6 +69,19 @@
     addEventListener('resize', measure); rm.addEventListener('change', measure); measure();
   });
 
+  /* ---- drift-one: a single photo rides up into its place on scroll (data-drift-f = how far it lags), then holds */
+  $$('[data-drift-f]').forEach(function (e) {
+    var f = parseFloat(e.dataset.driftF) || .5, y = 0, t;
+    function move() {
+      if (rm.matches) { e.style.removeProperty('translate'); y = 0; return; }
+      var top = e.getBoundingClientRect().top - y, vh = innerHeight, d = top - vh * .45;
+      y = d > 0 ? Math.min(d, vh) * f : 0;
+      e.style.translate = '0 ' + y.toFixed(1) + 'px';
+    }
+    addEventListener('scroll', function () { cancelAnimationFrame(t); t = requestAnimationFrame(move); }, { passive: true });
+    addEventListener('resize', move); rm.addEventListener('change', move); move();
+  });
+
   /* ---- cards: Read More opens the text on tap; a mouse opens it on hover (CSS) */
   $$('[data-more]').forEach(function (c) {
     var b = $('.cover__more', c);
