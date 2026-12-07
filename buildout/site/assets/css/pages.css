@@ -600,12 +600,12 @@
 .aus__p { margin: 20px 0 0; max-width: 34em; font: 400 18px/28px var(--f-text); color: var(--on-v); }
 .aus__ph { margin: 0; aspect-ratio: 3 / 2; border-radius: var(--r); overflow: hidden; background: var(--s3); }
 .aus__ph img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%; }
-/* team: a portrait grid, name, role and direct lines under each photo */
+/* team: a grid of the whole portraits (never cropped), name, role and direct lines under each photo */
 .team { padding: 0 0 calc(var(--sec) * 1.5); }
 .team__h { margin-bottom: 40px; }
 .team__g { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 48px 24px; }
 .team__m { display: flex; flex-direction: column; min-width: 0; }
-.team__ph { margin: 0 0 16px; aspect-ratio: 1; border-radius: var(--r); overflow: hidden; background: var(--s3); }
+.team__ph { margin: 0 0 16px; aspect-ratio: 4 / 5; border-radius: var(--r); overflow: hidden; background: var(--s3); }
 .team__ph img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .team__n { margin: 0; font: 600 16px/22px var(--f-text); letter-spacing: 0; color: var(--on-strong); }
 .team__r { margin: 2px 0 0; font: 400 14px/20px var(--f-text); color: var(--on-v); }
