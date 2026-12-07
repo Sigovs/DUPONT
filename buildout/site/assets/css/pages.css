@@ -600,11 +600,13 @@
 .aus__p { margin: 20px 0 0; max-width: 34em; font: 400 18px/28px var(--f-text); color: var(--on-v); }
 .aus__ph { margin: 0; aspect-ratio: 3 / 2; border-radius: var(--r); overflow: hidden; background: var(--s3); }
 .aus__ph img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%; }
-/* team: a grid of the whole portraits (never cropped), name, role and direct lines under each photo */
+/* team: a rail of whole portraits, starting on the inner column of Eric's block and running out to the right edge */
 .team { padding: 0 0 calc(var(--sec) * 1.5); }
-.team > .wrap { max-width: 1200px; } /* same inner column as Eric's block above */
-.team__h { margin-bottom: 40px; }
-.team__g { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 40px 20px; }
+.team > .wrap { max-width: 1200px; }
+.team__bar { margin-bottom: 40px; }
+.team__h { margin: 0; }
+.team__g.rail { --pad: max(var(--gut), calc((100% - 1200px) / 2)); }
+.team__g.rail > li { flex-basis: clamp(240px, 19vw, 340px); }
 .team__m { display: flex; flex-direction: column; min-width: 0; }
 .team__ph { margin: 0 0 16px; aspect-ratio: 4 / 5; border-radius: var(--r); overflow: hidden; background: var(--s3); }
 .team__ph img { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -615,8 +617,6 @@
 .team__c a span { opacity: .7; }
 .team__c a:hover { color: var(--on-strong); text-decoration: underline; text-underline-offset: 3px; }
 .page-about-us .reviews { padding-top: var(--sec); }
-@media (max-width: 1279.98px) { .team__g { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-@media (max-width: 899.98px) { .team__g { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 899.98px) { .fdr__g { grid-template-columns: minmax(0, 1fr); } .fdr__ph { max-width: 240px; } .aus__g { gap: 28px; } }
 @media (max-width: 759.98px) {
   .fdr { padding-bottom: var(--sec); }
@@ -625,8 +625,8 @@
   .aus { padding-bottom: var(--sec); }
   .aus__p { font-size: 16px; line-height: 24px; }
   .team { padding-bottom: var(--sec); }
-  .team__h { margin-bottom: 24px; }
-  .team__g { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 16px; }
+  .team__bar { margin-bottom: 24px; }
+  .team__g.rail > li { flex-basis: 64vw; }
   .team__ph { margin-bottom: 12px; }
   .team__c { gap: 0; margin-top: 4px; }
   .team__c a { display: flex; align-items: center; min-height: 44px; }

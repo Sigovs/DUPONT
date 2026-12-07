@@ -961,9 +961,9 @@ def about_us(m, ARR, IG, CTL):
             c = '<ul class="team__c">%s%s</ul>' % ('<li><a class="t-num" href="%s" data-external-ok>%s</a></li>' % (tel_href(t), tt) if t else '',
                                                   '<li><a href="mailto:%s" data-external-ok>%s</a></li>' % (e.lower(), e.lower().replace('@', '<wbr>@')) if e else '')
         return ('<li class="team__m rise" style="--d:%d" data-in>\n'
-                '          <figure class="team__ph"><img src="%steam/%02d-480.webp" srcset="%steam/%02d-480.webp 480w, %steam/%02d-800.webp 800w" sizes="(max-width: 759px) 46vw, (max-width: 899px) 31vw, (max-width: 1279px) 23vw, 180px" width="800" height="1000" alt="%s" loading="lazy" decoding="async"></figure>\n'
+                '          <figure class="team__ph"><img src="%steam/%02d-480.webp" srcset="%steam/%02d-480.webp 480w, %steam/%02d-800.webp 800w" sizes="(max-width: 759px) 64vw, 340px" width="800" height="1000" alt="%s" loading="lazy" decoding="async"></figure>\n'
                 '          <div class="team__b"><h3 class="team__n">%s</h3>%s%s</div>\n'
-                '        </li>') % (pos[k] % 6, I, k, I, k, I, k, n, n, '<p class="team__r">%s</p>' % r if r else '', c)
+                '        </li>') % (min(pos[k], 4), I, k, I, k, I, k, n, n, '<p class="team__r">%s</p>' % r if r else '', c)
     order = (2, 3, 4, 5, 6, 10, 8, 9, 11, 12, 13, 14, 15, 16, 17, 18, 7)
     pos = {k: i for i, k in enumerate(order)}
     lines = ''.join(card(k) for k in (2, 3, 4, 5, 6, 10))
@@ -1012,13 +1012,13 @@ def about_us(m, ARR, IG, CTL):
     </div>
   </section>
 
-  <section class="team" id="team" aria-labelledby="au-t" data-in>
+  <section class="team" id="team" aria-labelledby="au-t" data-rail data-in>
     <div class="wrap">
-      <h2 class="heading team__h" id="au-t">%s</h2>
-      <ul class="team__g">
-        %s%s
-      </ul>
+      <div class="rail__bar team__bar"><h2 class="heading team__h" id="au-t">%s</h2>%s</div>
     </div>
+    <ul class="rail team__g" aria-label="Our team">
+        %s%s
+    </ul>
   </section>
 
   <section class="reviews" id="reviews" aria-labelledby="rw-h" data-reviews data-in>
@@ -1029,5 +1029,5 @@ def about_us(m, ARR, IG, CTL):
   </section>
 
 %s
-''' % (hero, m('Built on Twenty Five Years'), m('of Auto Racing Passion', 1), I, I, I, m('We Buy, Sell and Consign'), m('Exotic Cars Nation Wide', 1), I, I, I, I, m('Our Team'), lines, crew,
+''' % (hero, m('Built on Twenty Five Years'), m('of Auto Racing Passion', 1), I, I, I, m('We Buy, Sell and Consign'), m('Exotic Cars Nation Wide', 1), I, I, I, I, m('Our Team'), CTL.replace('Previous review', 'Previous team member').replace('Next review', 'Next team member'), lines, crew,
        m('From owners'), m('In Their Words', 1) + ' ' + m('Buyers and Sellers', 2), revs, CTL, IG)
