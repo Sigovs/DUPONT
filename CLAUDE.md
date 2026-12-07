@@ -15,6 +15,7 @@ External skills: **authorized 2026-10-08** as supporting specialists (see BRIEF.
 - `site/` — the prototype (designer / motion-designer)
 
 ## Feedback log
+- **ABOUT REPLACED (Alex, 2026-12-07):** handoff `buildout/site/about.html` = West Coast Exotic Cars' about page (westcoastexoticcars.com/about) word for word in the Select design (hero Eric, intro, We Buy/Sell/Consign + quote, Our Team 18, Reviews + Instagram = Home components via home.css/home.js). The old About (dupontregistry.com/about clone) is kept, hidden (linked from nowhere), as `about_v2.html` — never delete it. Body `about_us()` in bodies.py; old body `about()` writes about_v2.html.
 - **SUB PAGES GO STRAIGHT INTO THE BUILD OUT (Alex, 2026-11-25):** V6 stays exactly as approved, 3 pages only; no V7. New pages copied
   from dupontregistry.com (client's texts + structure, V6 design) are built in `buildout/site/` one by one as Alex names them. Bodies in
   `buildout/_tools/bodies.py` → `python3 buildout/_tools/build_pages.py` (shell = inventory.html); styles `pages.css`, code `pages.js`.

@@ -4,7 +4,7 @@ Approved design, 25 November 2026. Dark and light themes, desktop and phone.
 
 - **Home**, **Inventory** (SRP), **Vehicle** (VDP): the approved design.
 - **Sub pages from the side menu**, carried over from the live duPont REGISTRY pages (same text, sections and order) in the Select design:
-  Sell + Sell form, Insurance + quote form, Protect + quote form, Ship + quote form, Finance & Lease, About, Contact; plus Paint Protection and Service, added by us (both are in the client's Figma navigation).
+  Sell + Sell form, Insurance + quote form, Protect + quote form, Ship + quote form, Finance & Lease, Contact; plus Paint Protection and Service, added by us (both are in the client's Figma navigation), and About (7 December 2026: text from West Coast Exotic Cars' about page; the previous About is kept as `about_v2.html`, linked from nowhere).
   The full list, with what was cloned and what was added, is in **PAGES.md**.
 - **Events** and **News** in the menu link to dupontregistrygroup.com/events and news.dupontregistry.com. **Locations** link to Inventory filtered by showroom.
 
@@ -22,7 +22,7 @@ Home, Inventory and Vehicle were compared with the approved preview element by e
 | Finance & Lease | `finance.html` | dupontregistry.com/finance (the Customers, Lease, Collectors and Dealers tabs link to the live pages) |
 | Paint Protection | `paint-protection.html` | podiumprotectionfilm.com (West Coast Exotic Cars' PPF site); photos are the 765LT listing |
 | Service | `service.html` | westcoastexoticcars.com/services (West Coast Exotic Cars' service page); photos are our SoCal showroom, the 765LT listing, close-ups cropped from listing photos on dupontregistry.com |
-| About | `about.html` | dupontregistry.com/about |
+| About | `about.html` | westcoastexoticcars.com/about (7 December 2026; uses home.css + home.js for the Reviews and Instagram blocks). Previous version: `about_v2.html` (dupontregistry.com/about), not linked |
 | Contact | `contact.html` | dupontregistry.com/contact (their form is a HubSpot embed; the fields and texts are the same) |
 
 Texts are word for word as on those pages, including their wording. "Most Popular Cars" on Finance shows the six cars listed there on 25 November 2026, with their links.
@@ -74,7 +74,7 @@ The events fire after validation. The pages show "thank you" straight away, so a
 site/
   index.html  inventory.html  car.html?id=…
   sell.html  sell-form.html  insurance.html  insurance-quote.html  protect.html  protect-quote.html
-  ship.html  ship-quote.html  paint-protection.html  service.html  finance.html  about.html  contact.html
+  ship.html  ship-quote.html  paint-protection.html  service.html  finance.html  about.html  about_v2.html  contact.html
   data/inventory.json          cars + showrooms
   data/models.json             makes and models for the Sell and Ship forms (131 makes, as listed on duPont REGISTRY on 25 Nov 2026; replace with the live feed)
   assets/css/  tokens.css → site.css → home.css (Home), catalog.css (Inventory, Vehicle) or pages.css (sub pages). Order matters

@@ -1,3 +1,4 @@
+import re
 """Sub pages: page bodies. Each function returns the <main> opening part; build.py adds showrooms and footer."""
 
 MAKES = [('Lamborghini', 'lamborghini-208.webp', ''), ('Porsche', 'porsche.svg', ''), ('Aston Martin', 'aston-martin.svg', 'aston-martin-dark.svg'), ('BMW', 'bmw.svg', ''),
@@ -926,3 +927,93 @@ def service_page(m, ARR):
        m('Uncompromising Service'), m('for Exotic &amp; Luxury Vehicles', 1), T, m('Service by Make'), cards, m('Questions?'), T,
        f('Your First Name', 'first', extra='autocomplete="given-name"'), f('Your Last Name', 'last', extra='autocomplete="family-name"'), f('Email', 'email', 'email', 'autocomplete="email"'), f('Phone', 'phone', 'tel', 'autocomplete="tel" pattern="[0-9+() .-]{10,20}"'),
        f('Year', 'year', opts=range(2027, 1919, -1)), f('Make', 'make', opts=SVC_WC_MAKES), f('Model', 'model', extra='maxlength="40" autocomplete="off"'), sel)
+
+
+# ------------------------------------------------------------------ about us (text from westcoastexoticcars.com/about, 7 Dec 2026)
+TEAM = [('Eric Curran', 'CEO / Founder', '', ''), ('Blake Warren', 'Director of Marketing / Business Development', '(951) 444-7639 ext. 624', 'BWARREN@DUPONTREGISTRY.COM'),
+        ('Aaron Johnson', 'Sales and Finance Director', '(951) 444-7541 ext. 625', 'AJOHNSON@DUPONTREGISTRY.COM'), ('Anet Waring', 'Controller / Accounting', '(951) 444-7560 ext. 600', 'AWARING@DUPONTREGISTRY.COM'),
+        ('Nicole Vinci', 'Accounting/Finance', '(951) 444-7552 ext. 601', 'NVINCI@DUPONTREGISTRY.COM'), ('Lacey Heidler', 'Business Office Admin', '(951) 444-7630 ext. 623', 'LHEIDLER@DUPONTREGISTRY.COM'),
+        ('Chelsey Curran', '', '', ''), ('Jayden Choi', 'Media Manager', '', ''), ('Nick Burris', 'Media', '', ''),
+        ('Alex Rogers', 'Service Manager', '(951) 444-7510 ext. 622', 'AROGERS@DUPONTREGISTRY.COM'), ('Lee Gumpert', 'Service Foreman', '', ''), ('Ryan Holler', 'Service Technician', '', ''),
+        ('Chris Kipp', 'Service Technician', '', ''), ('Franky Mendoza', 'Detailer', '', ''), ('Gavin Pullaro', 'Detailer', '', ''),
+        ('Johnathan Mancilla', 'Detailer', '', ''), ('Benny Amaya', 'Detailer', '', ''), ('Devin Langston', 'Inventory Manager', '', '')]
+WC_REVIEWS = [('Chris E.', 'Just bought my second GT3RS from WCEC today! 8 years a ago bought a 997.2 RS which I still cherish and drive to date. Now this beautiful 991.2 RS. Special thx to Aaron Johnson for exceptional profesionalism and making the process as simple as possible. Shipping, registering etc!'),
+              ('K P.', 'Unbelievable! Not only did West Coast Exotic Cars have the "right car" at a fair price, I could not have asked for a more professional, smooth and/or...'),
+              ('Alex L.', 'My 3rd car purchased from Aaron. Brilliant every time, with no exceptions! One of my go to places for a fantastic selection of investment grade cars.'),
+              ('Sergio K.', 'I bought a 2022 Porsche GT3 Touring from West Coast Exotic Cars and I must say that Neil Sorenson was amazing and a pleasure to deal with. He provided an A+ service from getting the ppm film, paper work and organizing the shipping to Miami.'),
+              ('Jack R.', 'Had a great time at there facility last Saturday at Cars and Coffee. Amazing cars in the huge showroom. Talked with Neil for sometime and he was very...'),
+              ('Dru S.', 'West Coast Exotics is a top notch organization!! Met and spoke to Eric and what a cool guy!! He showed around to some of the different departments and really made me feel like family. He had some great stories!Neil was my salesman and was just a great guy to talk to and was very educated in high end cars. There was nothing pushy about him and he did everything he said he was going to do.Aaron and Blake were also great to deal with!I highly recommend anyone to WCE for high end bitchin cars and look forward to buying many more in the future!! Also looking forward to bringing my new ride to Cars and Coffee!!')]
+
+
+def tel_href(t):
+    n = re.sub(r'\D', '', t.split('ext.')[0]); x = t.split('ext.')[1].strip() if 'ext.' in t else ''
+    return 'tel:+1%s%s' % (n, (',' + x) if x else '')
+
+
+def about_us(m, ARR, IG, CTL):
+    I = 'assets/img/about-us/'
+    ph = '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M13.3 10.6l-2.4-1a.8.8 0 00-.9.2l-1 1.3a8 8 0 01-3.1-3.1l1.3-1a.8.8 0 00.2-.9l-1-2.4a.8.8 0 00-.9-.5l-2.2.5a.8.8 0 00-.6.8A10.6 10.6 0 0013.2 15a.8.8 0 00.8-.6l.5-2.2a.8.8 0 00-.5-.9z" fill="currentColor"/></svg>'
+    ml = '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 3.5h12v9H2zM2.6 4l5.4 4.4L13.4 4" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>'
+    def card(k, n, r, t, e):
+        c = '<ul class="team__c">%s%s</ul>' % ('<li><a class="t-num" href="%s" data-external-ok>%s%s</a></li>' % (tel_href(t), ph, t) if t else '',
+                                                 '<li><a href="mailto:%s" data-external-ok>%s%s</a></li>' % (e.lower(), ml, e.lower().replace('@', '<wbr>@'))  if e else '') if (t or e) else ''
+        return '''<li class="team__m">
+          <figure class="team__ph photo-open" style="--d:%d"><img src="%steam/%02d-480.webp" srcset="%steam/%02d-480.webp 480w, %steam/%02d-800.webp 800w" sizes="(max-width: 759px) 50vw, (max-width: 1599px) 25vw, 300px" width="800" height="1000" alt="%s" loading="lazy" decoding="async"></figure>
+          <h3 class="team__n">%s</h3>%s%s
+        </li>''' % (k % 4, I, k + 1, I, k + 1, I, k + 1, n, n, '<p class="team__r">%s</p>' % r if r else '', c)
+    team = ''.join(card(k, *x) for k, x in enumerate(TEAM))
+    revs = ''.join('<figure class="reviews__s" data-o="%d" style="--o:%d"%s><figcaption class="reviews__w">%s<br>Google review</figcaption><blockquote class="reviews__q">“%s”</blockquote></figure>' % (i, i, ' data-far' if i > 1 else '', n, q.replace('"', '&quot;'))
+                   for i, (n, q) in enumerate(WC_REVIEWS))
+    hero = '<picture><source media="(max-width: 759px)" srcset="%shero-phone-780.webp"><img src="%shero-1920.webp" srcset="%shero-1200.webp 1200w, %shero-1920.webp 1920w, %shero-2560.webp 2560w" sizes="100vw" width="1920" height="1283" alt="Eric Curran in the showroom among red Ferrari 488 Pista, F12tdf and 458 Speciale" fetchpriority="high" decoding="async"></picture>' % ((I,) * 5)
+    return '''  <main id="main" class="page">
+  <section class="page-hero page-hero--c page-hero--au" id="top" aria-labelledby="au-h">
+    <div class="page-hero__in" data-in>
+      %s
+      <div class="page-hero__t">
+        <p class="page-hero__k">About Us</p>
+        <h1 class="page-hero__h" id="au-h">%s %s</h1>
+        <div class="page-hero__b"><a class="button button--photo" href="contact.html">Contact Us</a><a class="button button--glass" href="inventory.html">View Our Inventory</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="intro" aria-labelledby="au-i" data-in>
+    <div class="wrap intro__g">
+      <h2 class="intro__k" id="au-i">duPont REGISTRY Select</h2>
+      <div>
+        <p class="intro__p">duPont REGISTRY Select has become the premier exotic car dealer located in the heart of southern California’s beautiful wine country.</p>
+        <p class="intro__p">Built on over twenty five years of professional race car driving experience, founder Eric Curran has pursued his passion as a car enthusiast. Utilizing the connections he’s built in the racing industry, Eric works hands on to buy, sell and consign high-end, exotic cars throughout the nation.</p>
+        <p class="intro__p">Put your trust in the racing professional to buy or sell your next exotic, luxury or muscle car. <a href="contact.html">Contact us today</a> or browse our <a href="inventory.html">current inventory</a> to get started.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="duo duo--au" aria-labelledby="au-n" data-in>
+    <div class="wrap duo__g">
+      <div class="duo__t"><h2 class="heading" id="au-n">%s %s</h2>
+        <p class="duo__p">duPont REGISTRY Select is located in southern California but serves customers throughout the country and the world. A large majority of buyers are from out of state – so the shipping and hand delivery of your exotic car is handled personally to your doorstep.</p>
+        <figure class="aq"><blockquote class="aq__q">“We work hard every day to build a reputation as the most trusted exotic car dealer. I personally inspect and handle each and every car sale. We are very fortunate to have the clientele that we do necessary to build duPont REGISTRY Select.”</blockquote><figcaption class="aq__w">Eric Curran<span>CEO / Founder</span></figcaption></figure>
+      </div>
+      <figure class="duo__ph duo__ph--w photo-open"><img src="%steam-1310.webp" srcset="%steam-800.webp 800w, %steam-1310.webp 1310w, %steam-1920.webp 1920w" sizes="(max-width: 899px) 100vw, 50vw" width="1310" height="873" alt="The duPont REGISTRY Select team on the showroom floor" loading="lazy" decoding="async"></figure>
+    </div>
+  </section>
+
+  <section class="team" id="team" aria-labelledby="au-t" data-in>
+    <div class="wrap">
+      <h2 class="heading team__h" id="au-t">%s</h2>
+      <ul class="team__g">
+        %s
+      </ul>
+    </div>
+  </section>
+
+  <section class="reviews" id="reviews" aria-labelledby="rw-h" data-reviews data-in>
+    <p class="kicker">%s</p>
+    <h2 class="heading" id="rw-h">%s</h2>
+    <div class="reviews__v" role="group" aria-roledescription="carousel" aria-label="Reviews" tabindex="0">%s</div>
+    <div class="reviews__c">%s</div>
+  </section>
+
+%s
+''' % (hero, m('Built on Twenty Five Years'), m('of Auto Racing Passion', 1), m('We Buy, Sell and Consign'), m('Exotic Cars Nation Wide', 1), I, I, I, I, m('Our Team'), team,
+       m('From owners'), m('In Their Words', 1) + ' ' + m('Buyers and Sellers', 2), revs, CTL, IG)
