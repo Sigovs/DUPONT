@@ -594,12 +594,14 @@
 .fdr__w { margin-top: 32px; font: 600 16px/22px var(--f-text); color: var(--on-strong); }
 .fdr__w span { display: block; margin-top: 2px; font-weight: 400; color: var(--on-v); }
 /* we buy, sell and consign + the group photo */
+/* we buy: in Eric's inner column — the team photo across the column, then the heading and the line split under it */
 .aus { padding-bottom: calc(var(--sec) * 1.5); }
-@media (min-width: 1024px) { .aus__g { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
-.aus__g { display: grid; gap: 64px; align-items: center; }
-.aus__p { margin: 20px 0 0; max-width: 34em; font: 400 18px/28px var(--f-text); color: var(--on-v); }
-.aus__ph { margin: 0; aspect-ratio: 3 / 2; border-radius: var(--r); overflow: hidden; background: var(--s3); }
-.aus__ph img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%; }
+.aus__w { max-width: 1200px; }
+.aus__ph { margin: 0; aspect-ratio: 2 / 1; border-radius: var(--r); overflow: hidden; background: var(--s3); }
+.aus__ph img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 72%; }
+.aus__t { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 24px 64px; align-items: start; margin-top: 40px; }
+.aus__t .heading { margin: 0; }
+.aus__p { margin: 0; max-width: 34em; font: 400 18px/28px var(--f-text); color: var(--on-v); }
 /* team: four columns of whole portraits in Eric's inner column, each column set at its own height;
    on scroll the columns ride up into place at different speeds (pages.js [data-drift]), then the page carries on */
 .team { padding: 0 0 calc(var(--sec) * 1.5); }
@@ -622,12 +624,13 @@
 .team__c a span { opacity: .7; }
 .team__c a:hover { color: var(--on-strong); text-decoration: underline; text-underline-offset: 3px; }
 .page-about-us .reviews { padding-top: var(--sec); }
-@media (max-width: 899.98px) { .fdr__g { grid-template-columns: minmax(0, 1fr); } .fdr__ph { max-width: 240px; } .aus__g { gap: 28px; } }
+@media (max-width: 899.98px) { .fdr__g { grid-template-columns: minmax(0, 1fr); } .fdr__ph { max-width: 240px; } .aus__t { grid-template-columns: minmax(0, 1fr); margin-top: 28px; } }
 @media (max-width: 759.98px) {
   .fdr { padding-bottom: var(--sec); }
   .fdr__q { font-size: 22px; line-height: 30px; }
   .fdr__w { margin-top: 20px; }
   .aus { padding-bottom: var(--sec); }
+  .aus__ph { aspect-ratio: 3 / 2; }
   .aus__p { font-size: 16px; line-height: 24px; }
   .team { padding-bottom: var(--sec); }
   .team__h { margin-bottom: 24px; }

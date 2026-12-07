@@ -1005,10 +1005,10 @@ def about_us(m, ARR, IG, CTL):
   </section>
 
   <section class="aus" aria-labelledby="au-n" data-in>
-    <div class="wrap aus__g">
-      <div><h2 class="heading" id="au-n">%s %s</h2>
+    <div class="wrap aus__w">
+      <figure class="aus__ph photo-open"><img src="%steam-1310.webp" srcset="%steam-800.webp 800w, %steam-1310.webp 1310w, %steam-1920.webp 1920w" sizes="(max-width: 1247px) 100vw, 1200px" width="1920" height="1280" alt="The duPont REGISTRY Select team on the showroom floor" loading="lazy" decoding="async"></figure>
+      <div class="aus__t"><h2 class="heading" id="au-n">%s %s</h2>
       <p class="aus__p rise" style="--d:2">duPont REGISTRY Select is located in southern California but serves customers throughout the country and the world. A large majority of buyers are from out of state – so the shipping and hand delivery of your exotic car is handled personally to your doorstep.</p></div>
-      <figure class="aus__ph photo-open"><img src="%steam-1310.webp" srcset="%steam-800.webp 800w, %steam-1310.webp 1310w, %steam-1920.webp 1920w" sizes="(max-width: 899px) 100vw, 45vw" width="1920" height="1280" alt="The duPont REGISTRY Select team on the showroom floor" loading="lazy" decoding="async"></figure>
     </div>
   </section>
 
@@ -1029,5 +1029,5 @@ def about_us(m, ARR, IG, CTL):
   </section>
 
 %s
-''' % (hero, m('Built on Twenty Five Years'), m('of Auto Racing Passion', 1), I, I, I, m('We Buy, Sell and Consign'), m('Exotic Cars Nation Wide', 1), I, I, I, I, m('Our Team'), lines, crew,
+''' % (hero, m('Built on Twenty Five Years'), m('of Auto Racing Passion', 1), I, I, I, I, I, I, I, m('We Buy, Sell and Consign'), m('Exotic Cars Nation Wide', 1), m('Our Team'), lines, crew,
        m('From owners'), m('In Their Words', 1) + ' ' + m('Buyers and Sellers', 2), revs, CTL, IG)
