@@ -22,7 +22,7 @@ Home, Inventory and Vehicle were compared with the approved preview element by e
 | Finance & Lease | `finance.html` | dupontregistry.com/finance (the Customers, Lease, Collectors and Dealers tabs link to the live pages) |
 | Paint Protection | `paint-protection.html` | podiumprotectionfilm.com (West Coast Exotic Cars' PPF site); photos are the 765LT listing |
 | Service | `service.html` | westcoastexoticcars.com/services (West Coast Exotic Cars' service page); photos are our SoCal showroom, the 765LT listing, close-ups cropped from listing photos on dupontregistry.com |
-| About | `about.html` | westcoastexoticcars.com/about (7 December 2026; uses home.css + home.js for the Reviews and Instagram blocks). Previous version: `about_v2.html` (dupontregistry.com/about), not linked |
+| About | `about.html` | westcoastexoticcars.com/about (7 December 2026; uses home.css + home.js for the Reviews and Instagram blocks). Eric's block, We Buy and Our Team share one inner column (1200px). Scroll motion in pages.js: `[data-drift]` (team grid: four columns set at different heights, each rides up into place at its own speed) and `[data-drift-f]` (Eric's portrait rides up); both stay still under reduced motion. Hover on a team card lifts it on a surface and dims the others. Previous version: `about_v2.html` (dupontregistry.com/about), not linked |
 | Contact | `contact.html` | dupontregistry.com/contact (their form is a HubSpot embed; the fields and texts are the same) |
 
 Texts are word for word as on those pages, including their wording. "Most Popular Cars" on Finance shows the six cars listed there on 25 November 2026, with their links.
