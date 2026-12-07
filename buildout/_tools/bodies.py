@@ -960,10 +960,12 @@ def about_us(m, ARR, IG, CTL):
             tt = t.replace(' ext.', ' <span>ext.') + '</span>' if 'ext.' in t else t
             c = '<ul class="team__c">%s%s</ul>' % ('<li><a class="t-num" href="%s" data-external-ok>%s</a></li>' % (tel_href(t), tt) if t else '',
                                                   '<li><a href="mailto:%s" data-external-ok>%s</a></li>' % (e.lower(), e.lower().replace('@', '<wbr>@')) if e else '')
-        return ('<li class="team__m">\n'
-                '          <figure class="team__ph photo-open" style="--d:%d"><img src="%steam/%02d-sq-360.webp" srcset="%steam/%02d-sq-360.webp 360w, %steam/%02d-sq-600.webp 600w" sizes="(max-width: 759px) %s, (max-width: 1199px) 25vw, 16vw" width="600" height="600" alt="%s" loading="lazy" decoding="async"></figure>\n'
+        return ('<li class="team__m rise" style="--d:%d" data-in>\n'
+                '          <figure class="team__ph"><img src="%steam/%02d-sq-360.webp" width="360" height="360" alt="%s" loading="lazy" decoding="async"></figure>\n'
                 '          <div class="team__b"><h3 class="team__n">%s</h3>%s%s</div>\n'
-                '        </li>') % (k % 6, I, k, I, k, I, k, '33vw' if small else '88px', n, n, '<p class="team__r">%s</p>' % r if r else '', c)
+                '        </li>') % (pos[k] % 3, I, k, n, n, '<p class="team__r">%s</p>' % r if r else '', c)
+    order = (2, 3, 4, 5, 6, 10, 8, 9, 11, 12, 13, 14, 15, 16, 17, 18, 7)
+    pos = {k: i for i, k in enumerate(order)}
     lines = ''.join(card(k) for k in (2, 3, 4, 5, 6, 10))
     crew = ''.join(card(k, True) for k in (8, 9, 11, 12, 13, 14, 15, 16, 17, 18, 7))
     revs = ''.join('<figure class="reviews__s" data-o="%d" style="--o:%d"%s><figcaption class="reviews__w">%s<br>Google review</figcaption><blockquote class="reviews__q">“%s”</blockquote></figure>' % (i, i, ' data-far' if i > 1 else '', n, q.replace('"', '&quot;'))
@@ -994,30 +996,27 @@ def about_us(m, ARR, IG, CTL):
 
   <section class="fdr" aria-label="Eric Curran, CEO / Founder" data-in>
     <div class="wrap fdr__g">
-      <figure class="fdr__ph photo-open"><img src="%steam/01-480.webp" srcset="%steam/01-480.webp 480w, %steam/01-800.webp 800w" sizes="(max-width: 899px) 100vw, 40vw" width="800" height="1000" alt="Eric Curran" loading="lazy" decoding="async"></figure>
+      <figure class="fdr__ph photo-open"><img src="%steam/01-480.webp" srcset="%steam/01-480.webp 480w, %steam/01-800.webp 800w" sizes="(max-width: 899px) 240px, 360px" width="800" height="1000" alt="Eric Curran" loading="lazy" decoding="async"></figure>
       <figure class="fdr__t">
-        <blockquote class="fdr__q">“We work hard every day to build a reputation as the most trusted exotic car dealer. I personally inspect and handle each and every car sale. We are very fortunate to have the clientele that we do necessary to build duPont REGISTRY Select.”</blockquote>
-        <figcaption class="fdr__w">Eric Curran<span>CEO / Founder</span></figcaption>
+        <blockquote class="fdr__q rise" style="--d:1">“We work hard every day to build a reputation as the most trusted exotic car dealer. I personally inspect and handle each and every car sale. We are very fortunate to have the clientele that we do necessary to build duPont REGISTRY Select.”</blockquote>
+        <figcaption class="fdr__w rise" style="--d:3">Eric Curran<span>CEO / Founder</span></figcaption>
       </figure>
     </div>
   </section>
 
   <section class="aus" aria-labelledby="au-n" data-in>
-    <div class="wrap intro__g">
-      <h2 class="heading" id="au-n">%s %s</h2>
-      <p class="intro__p">duPont REGISTRY Select is located in southern California but serves customers throughout the country and the world. A large majority of buyers are from out of state – so the shipping and hand delivery of your exotic car is handled personally to your doorstep.</p>
+    <div class="wrap aus__g">
+      <div><h2 class="heading" id="au-n">%s %s</h2>
+      <p class="aus__p rise" style="--d:2">duPont REGISTRY Select is located in southern California but serves customers throughout the country and the world. A large majority of buyers are from out of state – so the shipping and hand delivery of your exotic car is handled personally to your doorstep.</p></div>
+      <figure class="aus__ph photo-open"><img src="%steam-1310.webp" srcset="%steam-800.webp 800w, %steam-1310.webp 1310w, %steam-1920.webp 1920w" sizes="(max-width: 899px) 100vw, 45vw" width="1920" height="1280" alt="The duPont REGISTRY Select team on the showroom floor" loading="lazy" decoding="async"></figure>
     </div>
-    <div class="wrap"><figure class="aus__ph photo-open"><img src="%steam-1310.webp" srcset="%steam-800.webp 800w, %steam-1310.webp 1310w, %steam-1920.webp 1920w" sizes="100vw" width="1920" height="1280" alt="The duPont REGISTRY Select team on the showroom floor" loading="lazy" decoding="async"></figure></div>
   </section>
 
   <section class="team" id="team" aria-labelledby="au-t" data-in>
     <div class="wrap">
       <h2 class="heading team__h" id="au-t">%s</h2>
-      <ul class="team__g team__g--a">
-        %s
-      </ul>
-      <ul class="team__g team__g--b">
-        %s
+      <ul class="team__g">
+        %s%s
       </ul>
     </div>
   </section>
